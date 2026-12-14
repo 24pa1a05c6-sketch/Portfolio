@@ -1,0 +1,139 @@
+/* ==========================================================================
+   JASWANTH DIGITAL DESIGN SYSTEM (JDDS) — Core Theme Tokens & Visual Details
+   ========================================================================== */
+
+:root {
+  /* Backgrounds */
+  --jdds-bg-primary: #05070b;
+  --jdds-bg-secondary: #0a0f1a;
+  --jdds-bg-surface: #0f1522;
+  --jdds-bg-elevated: #141c2d;
+  --jdds-bg-glass: rgba(10, 15, 26, 0.72);
+
+  /* Text Ink */
+  --jdds-text-primary: #f4f6fa;
+  --jdds-text-secondary: #b6c2d4;
+  --jdds-text-muted: #8494ad;
+
+  /* Borders */
+  --jdds-border-hairline: rgba(226, 232, 240, 0.09);
+  --jdds-border-subtle: rgba(226, 232, 240, 0.16);
+  --jdds-border-strong: rgba(226, 232, 240, 0.28);
+  --jdds-border-accent: rgba(59, 130, 246, 0.45);
+
+  /* Controlled Electric Blue Accent Lighting */
+  --jdds-accent-electric: #3b82f6;
+  --jdds-accent-glow: #60a5fa;
+  --jdds-accent-deep: #1d4ed8;
+  --jdds-accent-ambient: rgba(59, 130, 246, 0.14);
+  --jdds-accent-subtle: rgba(59, 130, 246, 0.07);
+
+  /* Fonts */
+  --jdds-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --jdds-font-editorial: 'Instrument Serif', Georgia, serif;
+  --jdds-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --jdds-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Layout */
+  --jdds-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --jdds-section-y: clamp(4.5rem, 10vw, 9rem);
+  --jdds-container-narrow: 780px;
+  --jdds-container-default: 1280px;
+  --jdds-container-wide: 1440px;
+
+  /* Motion */
+  --jdds-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --jdds-ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --jdds-duration-fast: 280ms;
+  --jdds-duration-base: 520ms;
+  --jdds-duration-cinematic: 850ms;
+
+  /* Shadows & Depth */
+  --jdds-shadow-elevated: 0 24px 64px -24px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(226, 232, 240, 0.07);
+  --jdds-shadow-beam: 0 0 42px -12px rgba(59, 130, 246, 0.32);
+}
+
+html {
+  background-color: var(--jdds-bg-primary);
+  color: var(--jdds-text-primary);
+  font-family: var(--jdds-font-body);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--jdds-bg-primary);
+  color: var(--jdds-text-primary);
+  font-family: var(--jdds-font-body);
+  line-height: 1.65;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--jdds-bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(182, 194, 212, 0.18);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 165, 250, 0.45);
+}
+
+/* Accessible Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--jdds-accent-glow);
+  outline-offset: 3px;
+}
+
+/* JDDS Architectural Hairline & Grid Utilities */
+.jdds-hairline {
+  border-color: var(--jdds-border-hairline);
+}
+
+.jdds-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(226, 232, 240, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.032) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.jdds-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.028;
+  mix-blend-mode: overlay;
+}
+
+.jdds-atmosphere-radial {
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(59, 130, 246, 0.13) 0%, rgba(10, 15, 26, 0) 70%),
+    radial-gradient(45% 40% at 85% 35%, rgba(29, 78, 216, 0.09) 0%, rgba(5, 7, 11, 0) 75%);
+}
+
+.jdds-panel {
+  background: linear-gradient(180deg, rgba(15, 21, 34, 0.78) 0%, rgba(10, 15, 26, 0.65) 100%);
+  border: 1px solid var(--jdds-border-hairline);
+  box-shadow: var(--jdds-shadow-elevated);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+/* Self-hosted Latin subsets: Space Grotesk Light (300/400) & JetBrains Mono (400/500) */
+@import '@fontsource/space-grotesk/latin-300.css';
+@import '@fontsource/space-grotesk/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+
+:root {
+  --bg-void: #050608;
+  --text-primary: #e8eaee;
+  --text-muted: #6b7280;
+  --accent-white: #ffffff;
+  --hairline: rgba(232, 234, 238, 0.12);
+  --hairline-strong: rgba(255, 255, 255, 0.28);
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body,
+#root {
+  background-color: #050608;
+  color: #e8eaee;
+  font-family: var(--font-display);
+  min-height: 100%;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display-light {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: 3px;
+}
